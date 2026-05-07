@@ -1,0 +1,122 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Inter Tight", "Helvetica Neue", sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", sans-serif;
+  --font-serif: "Fraunces", "Times New Roman", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bone: var(--bone);
+  --color-sand: var(--sand);
+  --color-concrete: var(--concrete);
+  --color-earth: var(--earth);
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+
+:root {
+  /* CAUBA — Dark Sahelian Luxury */
+  --ink: oklch(0.14 0.005 60);            /* deep matte black */
+  --earth: oklch(0.32 0.025 55);          /* soft desert brown */
+  --concrete: oklch(0.58 0.012 70);       /* raw concrete gray */
+  --sand: oklch(0.78 0.035 75);           /* sand beige */
+  --bone: oklch(0.95 0.015 85);           /* warm white */
+  --gold: oklch(0.78 0.10 80);            /* subtle gold accent */
+
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --muted: oklch(0.22 0.01 60);
+  --muted-foreground: oklch(0.65 0.02 70);
+  --border: oklch(0.95 0.015 85 / 0.12);
+  --primary: var(--bone);
+  --primary-foreground: var(--ink);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
+  --radius: 0;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+  }
+  ::selection { background: var(--gold); color: var(--ink); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+  .font-serif { font-family: var(--font-serif); }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    opacity: 0.06; mix-blend-mode: overlay; pointer-events: none;
+  }
+
+  .marquee {
+    animation: marquee 60s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal-mask {
+    clip-path: inset(0 100% 0 0);
+    animation: reveal 1.6s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  }
+  @keyframes reveal {
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  .ken-burns {
+    animation: ken-burns 18s ease-out forwards;
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fade-up 1.2s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+  }
+  @keyframes fade-up {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hairline { height: 1px; background: currentColor; opacity: 0.2; }
+}
